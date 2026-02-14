@@ -1,0 +1,10 @@
+node_modules
+.expo
+android
+ios
+*.log
+.env
+dist
+build
+.temp
+temp

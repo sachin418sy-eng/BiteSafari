@@ -1,0 +1,481 @@
+{
+  "info": {
+    "_postman_id": "7c803f3c-51c6-429a-ad59-454f8e3a9f05",
+    "name": "bitesafari",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "26610041",
+    "_collection_link": "https://go.postman.co/collection/26610041-7c803f3c-51c6-429a-ad59-454f8e3a9f05?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Foods",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{domain}}v1/foods",
+          "host": [
+            "{{domain}}v1"
+          ],
+          "path": [
+            "foods"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "fetch address",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{domain}}v1/customer/addresses",
+          "host": [
+            "{{domain}}v1"
+          ],
+          "path": [
+            "customer",
+            "addresses"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Send Otp",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\":\"chetan@gmail.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{domain}}v1/customer/send-otp",
+          "host": [
+            "{{domain}}v1"
+          ],
+          "path": [
+            "customer",
+            "send-otp"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verify otp",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"chetan@gmail.com\",\r\n  \"otp\": \"919778\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{domain}}v1/customer/verify-otp",
+          "host": [
+            "{{domain}}v1"
+          ],
+          "path": [
+            "customer",
+            "verify-otp"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{domain}}v1/customer/me",
+          "host": [
+            "{{domain}}v1"
+          ],
+          "path": [
+            "customer",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{domain}}v1/customer/logout",
+          "host": [
+            "{{domain}}v1"
+          ],
+          "path": [
+            "customer",
+            "logout"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add address",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"label\": \"Office\",\r\n  \"address_line1\": \"456 Business Park\",\r\n  \"address_line2\": \"Suite 300\",\r\n  \"city\": \"Pune\",\r\n  \"state\": \"Maharashtra\",\r\n  \"postal_code\": \"411001\",\r\n  \"country\": \"India\",\r\n  \"is_default\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{domain}}v1/customer/addresses",
+          "host": [
+            "{{domain}}v1"
+          ],
+          "path": [
+            "customer",
+            "addresses"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update address",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"label\": \"Office HQ\",\r\n  \"city\": \"Pune\",\r\n  \"is_default\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{domain}}v1/customer/addresses/1",
+          "host": [
+            "{{domain}}v1"
+          ],
+          "path": [
+            "customer",
+            "addresses",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete address",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer 2|gSMo4evRcp7zjm2yJr7IkhgQQLtvESQ638h5DX3Qaa65a898"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "XSRF-TOKEN=eyJpdiI6ImlQRTFqQjZKZWw1U0tISU5RMHpEalE9PSIsInZhbHVlIjoiLysrcGpna3lLTXJyTGhIYnpUd2VuMHNRbGZsUTJkck9ycUZPWlQ1bTQvTzE0T2RPRkhwZUQxN1hJK1JEZTVFa1pQNEY0K09JOFZhYkZCN01tdXlnQ1o0bVZOL2MrS2pBdS90eEJENlNmNkdyZ25mMUFlbDRNcC9tQ3FxNWsyWjkiLCJtYWMiOiI5MTczM2ExODZhYzcyNDg4NDg0M2JjNjFhOWY3NGRmYzM2OTc0ZTNjOTVhZDZmNGE0ZmExYTk2MzlmZDAwNzg4IiwidGFnIjoiIn0%3D; csrftoken=SO8rCVNrvQ0kXeAzG9XiEvUPno0l1qWe; laravel-session=eyJpdiI6InhiU1RXQlNtVDYyUmFJdERHMjFYMmc9PSIsInZhbHVlIjoiQjVZSkZOVHBQQzlwdWVEZlpPS2k2TjF0SzJ6WWY5UTJuSU5MOHRnQ1N2WnFJT1pMUS9aSVR5U1lBRzdjN1FWeXJyVC9FblNBL00vdGNMalladktqQlRwQk5LMmwvZ0xIVlZFZWdyelp4Rjg3R1JZRXVtZ1BvSWdJS0Jyc2M3RngiLCJtYWMiOiI3NmRlZTJhYzhjZjU0MzNhNjYxZTkzYmU2OWI1MzM2ZGVlNGQ2MTQ4NjkzNTMyZjc3NmY5ZmYxOWY5NzFlZjMyIiwidGFnIjoiIn0%3D"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/customer/addresses/1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "customer",
+            "addresses",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{domain}}v1/customer/profile",
+          "host": [
+            "{{domain}}v1"
+          ],
+          "path": [
+            "customer",
+            "profile"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update profile",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer 2|gSMo4evRcp7zjm2yJr7IkhgQQLtvESQ638h5DX3Qaa65a898"
+          },
+          {
+            "key": "Cookie",
+            "value": "XSRF-TOKEN=eyJpdiI6IkdLNEFOdldIM2t0Q3dlcTltV21hL0E9PSIsInZhbHVlIjoiTnNGSGtpQVNiZi9SOGk3Ynl6R0hmZENEQXZpb1U4TzBvbXVXSjgyaXdjb1FpM3Z4K1FDcVk4KzJlUGlsVW41RDk4YWJteFZlUUV5cjhycmN6T0I2MDNpMStKWkJDU0k0Q01SZzlLOFN2ejZuZjVBY3VMMFFoSHRreEFlZGsycU0iLCJtYWMiOiJjMjI5YWYyODE4MzEwY2QxODQwOTA4YTEyZGQ0NzBmYjA3OGM1ODJmYzcyZWU4ZGIxZGZhOTQyMWM1ODYwYjliIiwidGFnIjoiIn0%3D; csrftoken=SO8rCVNrvQ0kXeAzG9XiEvUPno0l1qWe; laravel-session=eyJpdiI6InY0QldEWUdmZ0VvNE1JSExNbk9RRlE9PSIsInZhbHVlIjoiVjVIWXpsZFBBeUZmYmRSL2Z6NzhiR1VHTE4wNytTNlA4cWVGZ3pROEhrOFRBRmVQL2VDaEY3akFDT0YxS0tiM2hwdi9UczdwZXNXMmtRQVRKT0RNUXFDRHFya2JjK2F6dENKNU5uek5nY1gvMElzUitMQ0JXeGRpRHpPblk0WUkiLCJtYWMiOiI4YWI2YTc4ODY1NDg5NjU5N2JjNGRmY2UyOTliYmNjZTI3NWQ4YzFjNDQ1ODI4YWQ4YzNkNjYxNWFkNDU5ODIzIiwidGFnIjoiIn0%3D"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"name\": \"Chetan K.\",\r\n  \"email\": \"chetan@gmail.com\",\r\n  \"phone\": \"9992026208\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/customer/profile",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "customer",
+            "profile"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Orders",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{domain}}v1/customer/orders",
+          "host": [
+            "{{domain}}v1"
+          ],
+          "path": [
+            "customer",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Orders",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"items\": [\r\n    { \"food_id\": 2, \"quantity\": 2 },\r\n    { \"food_id\": 7, \"quantity\": 1 }\r\n  ],\r\n  \"address_id\": 2,\r\n  \"payment_method\": \"cod\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{domain}}v1/customer/orders",
+          "host": [
+            "{{domain}}v1"
+          ],
+          "path": [
+            "customer",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "domain",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
